@@ -1,4 +1,4 @@
-/****************************** 
+﻿/****************************** 
  * Eye_Tracking_Template *
  ******************************/
 
@@ -125,12 +125,12 @@ psychoJS.start({
   resources: [
     // resources:
     {'name': 'stimuli.xlsx', 'path': 'stimuli.xlsx'},
-    {'name': 'test_stims\stim_1.jpg', 'path': 'test_stims/stim_1.jpg'},
-    {'name': 'test_stims\stim_2.jpg', 'path': 'test_stims/stim_2.jpg'},
-    {'name': 'test_stims\stim_3.jpg', 'path': 'test_stims/stim_3.jpg'},
-    {'name': 'test_stims\stim_4.jpg', 'path': 'test_stims/stim_4.jpg'},
-    {'name': 'test_stims\stim_5.jpg', 'path': 'test_stims/stim_5.jpg'},
-    {'name': 'test_stims\stim_6.jpg', 'path': 'test_stims/stim_6.jpg'},
+    {'name': 'test_stims/stim_1.jpg', 'path': 'test_stims/stim_1.jpg'},
+    {'name': 'test_stims/stim_2.jpg', 'path': 'test_stims/stim_2.jpg'},
+    {'name': 'test_stims/stim_3.jpg', 'path': 'test_stims/stim_3.jpg'},
+    {'name': 'test_stims/stim_4.jpg', 'path': 'test_stims/stim_4.jpg'},
+    {'name': 'test_stims/stim_5.jpg', 'path': 'test_stims/stim_5.jpg'},
+    {'name': 'test_stims/stim_6.jpg', 'path': 'test_stims/stim_6.jpg'},
     {'name': 'calibration_trials.xlsx', 'path': 'calibration_trials.xlsx'},
     {'name': 'validation_trials.xlsx', 'path': 'validation_trials.xlsx'},
     {'name': 'stims_exp.xlsx', 'path': 'stims_exp.xlsx'},
@@ -2202,7 +2202,6 @@ function stim_trialRoutineBegin(snapshot) {
 }
 
 
-var frameRemains;
 function stim_trialRoutineEachFrame() {
   return async function () {
     //--- Loop for each frame of Routine 'stim_trial' ---
@@ -2223,16 +2222,6 @@ function stim_trialRoutineEachFrame() {
     
     // if stim_image is active this frame...
     if (stim_image.status === PsychoJS.Status.STARTED) {
-    }
-    
-    frameRemains = 0.0 + 5.0 - psychoJS.window.monitorFramePeriod * 0.75;// most of one frame period left
-    if (stim_image.status === PsychoJS.Status.STARTED && t >= frameRemains) {
-      // keep track of stop time/frame for later
-      stim_image.tStop = t;  // not accounting for scr refresh
-      stim_image.frameNStop = frameN;  // exact frame index
-      // update status
-      stim_image.status = PsychoJS.Status.FINISHED;
-      stim_image.setAutoDraw(false);
     }
     
     
